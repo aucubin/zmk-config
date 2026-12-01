@@ -14,8 +14,8 @@ Cirque touchpad), the berylline (30 keys, split) and the zilpzalp (28 keys).
 
 The left half of each split is the central and holds the keymap, so keymap
 changes only need the left-half firmware flashed. ZMK picks each keymap by shield
-name (`swweeep_left` → `config/swweeep.keymap`), so `build.yaml` needs no extra
-cmake args.
+name (`swweeep_left` → `config/swweeep.keymap`), so `build.yaml` only needs extra
+cmake args for the berylline PCB overlays.
 
 The swweeep and the bw2 share `config/base_36_key.dtsi` (behaviors, combos,
 macros) and `config/base_36_key_layers.dtsi` (NUM, NAV, SYM). Each keyboard adds
@@ -148,12 +148,13 @@ off  rst  NXT  BT3  BT1  | F11  F4   F5   F6   off
      PRV  ·    BT0       |      F1   F2   F3
 ```
 `off` is soft off (hold 3s) on the lower pinky key of each half. The same key wakes
-that half again (`config/berylline_<side>.overlay`).
+that half again (`config/berylline_<side>_pcb.overlay`, added via
+`EXTRA_DTC_OVERLAY_FILE` in `build.yaml`).
 
 NUM, NAV, SYM and the combos are the same as on the swweeep.
 
 The shield's own pin lists don't match the v0.4 PCB, so
-`config/berylline_<side>.overlay` overrides `kscan_faceup` with pins taken
+`config/berylline_<side>_pcb.overlay` overrides `kscan_faceup` with pins taken
 from the PCB netlist (nice!nano face up on both halves).
 
 ## zilpzalp — Aptmak

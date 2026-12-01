@@ -29,5 +29,9 @@ include:
     shield: bw2_cirque
   - board: nice_nano_v2
     shield: berylline_left
+    # applied after the shield overlay, which defines kscan_faceup
+    cmake-args: -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/config/berylline_left_pcb.overlay
   - board: nice_nano_v2
     shield: berylline_right
+    # applied after the shield overlay, which defines kscan_faceup
+    cmake-args: -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/config/berylline_right_pcb.overlay
