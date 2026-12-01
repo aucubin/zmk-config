@@ -1,0 +1,265 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+
+// Aptmak keymap for the berylline (30 keys, split, nice_nano_v2), built as the
+// berylline_left-aptmak firmware. Same layers and combos as the swweeep, without
+// the outer bottom keys and the ESC/TAB thumbs (ESC is a combo, TAB is on NAV).
+// The BT keys live on the left half of the FUN layer. The lower pinky key of each
+// half is soft off on FUN (hold 3s) and also wakes that half from soft off, see
+// berylline_left_pcb.overlay / berylline_right_pcb.overlay.
+
+#define ALPHA 0
+#define NUM 1
+#define NAV 2
+#define SYM 3
+#define FUN 4
+
+&soft_off {
+    hold-time-ms = <3000>;
+};
+
+&lt {
+    quick-tap-ms = <200>;
+};
+
+&caps_word {
+    continue-list = <UNDERSCORE MINUS BSPC LSHFT RSHFT>;
+};
+
+/ {
+    macros {
+        ae: ae {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DQT &kp A>;
+        };
+        oe: oe {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DQT &kp O>;
+        };
+        ue: ue {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DQT &kp U>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+        combo_q {
+            timeout-ms = <40>;
+            key-positions = <2 3>;
+            bindings = <&kp Q>;
+        };
+        combo_z {
+            timeout-ms = <40>;
+            key-positions = <20 21>;
+            bindings = <&kp Z>;
+        };
+        combo_v {
+            timeout-ms = <40>;
+            key-positions = <1 2>;
+            bindings = <&kp V>;
+        };
+        combo_slash {
+            timeout-ms = <40>;
+            key-positions = <24 25>;
+            bindings = <&kp SLASH>;
+        };
+        combo_minus {
+            timeout-ms = <40>;
+            key-positions = <23 24>;
+            bindings = <&kp MINUS>;
+        };
+        combo_esc {
+            timeout-ms = <40>;
+            key-positions = <21 22>;
+            bindings = <&kp ESC>;
+        };
+        combo_lbrc {
+            timeout-ms = <40>;
+            key-positions = <1 11>;
+            bindings = <&kp LBRC>;
+        };
+        combo_lbkt {
+            timeout-ms = <40>;
+            key-positions = <2 12>;
+            bindings = <&kp LBKT>;
+        };
+        combo_lpar {
+            timeout-ms = <40>;
+            key-positions = <3 13>;
+            bindings = <&kp LPAR>;
+        };
+        combo_lt {
+            timeout-ms = <40>;
+            key-positions = <4 14>;
+            bindings = <&kp LT>;
+        };
+        combo_rbrc {
+            timeout-ms = <40>;
+            key-positions = <8 18>;
+            bindings = <&kp RBRC>;
+        };
+        combo_rbkt {
+            timeout-ms = <40>;
+            key-positions = <7 17>;
+            bindings = <&kp RBKT>;
+        };
+        combo_rpar {
+            timeout-ms = <40>;
+            key-positions = <6 16>;
+            bindings = <&kp RPAR>;
+        };
+        combo_gt {
+            timeout-ms = <40>;
+            key-positions = <5 15>;
+            bindings = <&kp GT>;
+        };
+        combo_caps-word {
+            timeout-ms = <40>;
+            key-positions = <13 16>;
+            bindings = <&caps_word>;
+        };
+        combo_capslock {
+            timeout-ms = <40>;
+            key-positions = <1 8>;
+            bindings = <&kp CAPSLOCK>;
+        };
+        combo_bspc {
+            timeout-ms = <40>;
+            key-positions = <6 7>;
+            bindings = <&kp BSPC>;
+        };
+        combo_del {
+            timeout-ms = <40>;
+            key-positions = <7 8>;
+            bindings = <&kp DEL>;
+        };
+        combo_delword {
+            timeout-ms = <40>;
+            key-positions = <6 8>;
+            bindings = <&kp LC(BSPC)>;
+        };
+        combo_ae {
+            timeout-ms = <40>;
+            key-positions = <17 28>;
+            bindings = <&ae>;
+        };
+        combo_oe {
+            timeout-ms = <40>;
+            key-positions = <19 28>;
+            bindings = <&oe>;
+        };
+        combo_ue {
+            timeout-ms = <40>;
+            key-positions = <7 28>;
+            bindings = <&ue>;
+        };
+        combo_sz {
+            timeout-ms = <40>;
+            key-positions = <11 27>;
+            bindings = <&kp RA(S)>;
+        };
+    };
+
+    behaviors {
+        hl: homerow_mods_left {
+            compatible = "zmk,behavior-hold-tap";
+            label = "homerow mods left";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <100>;
+            bindings = <&kp>, <&kp>;
+            // opposite side hand keys
+            hold-trigger-key-positions = <5 6 7 8 9 15 16 17 18 19 23 24 25 28 29>;
+        };
+
+        hr: homerow_mods_right {
+            compatible = "zmk,behavior-hold-tap";
+            label = "homerow mods right";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <100>;
+            bindings = <&kp>, <&kp>;
+            // opposite side hand keys
+            hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 26 27>;
+        };
+
+        dotcol: dot_colon {
+            compatible = "zmk,behavior-mod-morph";
+            label = "DOT_COL";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&kp COLON>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        comsem: comma_semicolon {
+            compatible = "zmk,behavior-mod-morph";
+            label = "COM_SEM";
+            #binding-cells = <0>;
+            bindings = <&kp COMMA>, <&kp SEMI>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+    };
+};
+
+// berylline key numbers
+//  0  1  2  3  4    5  6  7  8  9
+// 10 11 12 13 14   15 16 17 18 19
+//    20 21 22         23 24 25
+//       26 27         28 29
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+    &kp V         &kp W          &kp F          &kp P                          &kp B          &kp J            &kp L          &kp U       &kp Y       &kp SEMI
+    &hl LCTRL R   &hl LALT S     &hl LGUI T     &hl LSHFT H                    &hl RALT K     &hr RALT X       &hr RSHFT N    &hr LGUI A  &hr LALT I  &hr RCTRL O
+                  &kp C          &kp G          &kp D                                                          &kp M          &comsem     &dotcol
+                                                &lt NUM SQT                    &lt NAV SPACE  &lt SYM E        &lt FUN ENTER
+            >;
+        };
+
+        num_layer {
+            bindings = <
+    &none         &kp N9         &kp N8                      &kp N7                           &kp KP_ASTERISK  &kp PLUS       &kp N7      &kp N8      &kp N9       &none
+    &hl LCTRL N0  &hl LALT N6    &hl LGUI N5                 &hl LSHFT N4                     &kp SLASH        &kp MINUS      &kp N4      &kp N5      &kp N6       &kp KP_DOT
+                  &kp N3         &kp N2                      &kp N1                                                           &kp N1      &kp N2      &kp N3
+                                                             &trans                           &trans           &kp E          &kp N0
+            >;
+        };
+
+        nav_layer {
+            bindings = <
+    &none         &kp INSERT     &kp UP                      &kp BSPC                         &kp C_VOL_DN     &kp C_VOL_UP   &kp BSPC    &kp DEL     &kp INSERT   &none
+    &kp LCTRL     &hl LALT LEFT  &hl LGUI DOWN               &hl LSHFT RIGHT                  &kp C_MUTE       &kp LEFT       &kp DOWN    &kp UP      &kp RIGHT    &kp TAB
+                  &kp HOME       &kp PG_DN                   &kp END                                                          &kp HOME    &kp PG_UP   &kp END
+                                                             &trans                           &trans           &trans         &trans
+            >;
+        };
+
+        sym_layer {
+            bindings = <
+    &none         &kp GRAVE      &kp DQT                     &kp RA(LS(SEMI))                 &kp LBRC         &kp RBRC       &kp BSLH    &kp PIPE    &kp LT       &none
+    &kp EXCL      &kp AT         &kp HASH                    &kp DOLLAR                       &kp LPAR         &kp RPAR       &kp AMPS    &kp STAR    &kp PERCENT  &kp CARET
+                  &kp TILDE      &kp SQT                     &kp UNDER                                                        &kp MINUS   &kp PLUS    &kp EQUAL
+                                                             &kp LBKT                         &kp RBKT         &trans         &trans
+            >;
+        };
+
+        fun_layer {
+            bindings = <
+    &bt BT_CLR    &bootloader    &none                       &bt BT_SEL 4                     &bt BT_SEL 2     &kp F12        &kp F7      &kp F8      &kp F9       &kp F10
+    &soft_off     &sys_reset     &bt BT_NXT                  &bt BT_SEL 3                     &bt BT_SEL 1     &kp F11        &kp F4      &kp F5      &kp F6       &soft_off
+                  &bt BT_PRV     &none                       &bt BT_SEL 0                                                     &kp F1      &kp F2      &kp F3
+                                                             &trans                           &trans           &trans         &trans
+            >;
+        };
+    };
+};

@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/sadekbaroudi
     - name: hazels-garage
       url-base: https://github.com/hazels-garage
+    - name: jcmkk3
+      url-base: https://github.com/jcmkk3
     - name: petejohanson
       url-base: https://github.com/petejohanson
     # Additional modules containing boards/shields/custom code can be listed here as well
@@ -26,6 +28,9 @@ manifest:
       import: config/deps.yml
     - name: zmk-bad-wings-2
       remote: hazels-garage
+      revision: main
+    - name: zmk-keyboard-berylline
+      remote: jcmkk3
       revision: main
     - name: cirque-input-module
       remote: petejohanson
