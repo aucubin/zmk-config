@@ -4,9 +4,10 @@
 #include <dt-bindings/zmk/ext_power.h>
 #include <dt-bindings/zmk/outputs.h>
 
-// Shared parts of the swweeep keymaps: everything except the base layer.
-// Include at the top of a swweeep_<layout>.keymap, then define default_layer,
-// then include swweeep_layers.dtsi.
+// Shared parts of the 36 key keymaps (swweeep, bw2): behaviors, combos and
+// macros. Include at the top of a <keyboard>_aptmak.keymap, then define
+// default_layer, then include <keyboard>_layers.dtsi (which pulls in
+// base_36_key_layers.dtsi).
 
 #define ALPHA 0
 #define NUM 1

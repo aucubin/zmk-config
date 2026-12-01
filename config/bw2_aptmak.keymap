@@ -1,7 +1,7 @@
-#include "swweeep_common.dtsi"
+#include "base_36_key.dtsi"
 
 // Aptmak base layer for the Bad Wings v2 with Cirque touchpad, built as the
-// bw2-aptmak firmware. Same as swweeep_aptmak.keymap, except ESC has no
+// bw2-aptmak firmware. Same as the swweeep aptmak keymap, except ESC has no
 // BT layer (the bw2 is USB only).
 
 / {

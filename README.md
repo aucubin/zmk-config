@@ -5,10 +5,8 @@ Cirque touchpad) and the zilpzalp (28 keys).
 
 | Keyboard | Keymap | Firmware artifact |
 |---|---|---|
-| swweeep, Colemak-DH | `config/swweeep_colemak.keymap` | `swweeep_left-colemak-dh` |
 | swweeep, Aptmak | `config/swweeep_aptmak.keymap` | `swweeep_left-aptmak` |
 | swweeep, right half | (keymap lives on the left half) | `swweeep_right-nice_nano_v2-zmk` |
-| Bad Wings v2, Colemak-DH | `config/bw2_colemak.keymap` | `bw2-colemak-dh` |
 | Bad Wings v2, Aptmak | `config/bw2_aptmak.keymap` | `bw2-aptmak` |
 | zilpzalp, Aptmak | `config/zilpzalp.keymap` | `zilpzalp-seeeduino_xiao_rp2040-zmk` |
 
@@ -16,9 +14,9 @@ The swweeep left half is the central and holds the keymap, so switching the
 swweeep layout only means flashing the other left-half firmware. Each build
 selects its keymap via `-DKEYMAP_FILE` in `build.yaml`.
 
-The two swweeep keymaps only differ in the base layer. Everything else lives in
-`config/swweeep_common.dtsi` (behaviors, combos, macros) and
-`config/swweeep_layers.dtsi` (all other layers).
+The swweeep and the bw2 share `config/base_36_key.dtsi` (behaviors, combos,
+macros) and `config/base_36_key_layers.dtsi` (NUM, NAV, SYM). Each keyboard adds
+its own FUN/BT layers in `config/<keyboard>_layers.dtsi`.
 
 After editing a keymap, `python3 scripts/align_keymap.py <files>` re-aligns the
 binding columns.
@@ -35,14 +33,6 @@ All keymaps assume US International with dead keys on both Mac and Linux
 Thumbs, layers and combos follow the zilpzalp, the extra keys are filled in.
 
 ```
-Base — Colemak-DH
-Q    W    F    P    B    | J    L    U    Y    ;
-A⌃   R⌥   S⌘   T⇧   G⌥r  | M⌥r  N⇧   E⌘   I⌥   O⌃
-Z    X    C    D    V    | K    H    ,;   .:   /
-  ESC/▸BT  '/▸NUM  SPC/▸NAV | BSPC/▸SYM  ENT/▸FUN  TAB
-```
-
-```
 Base — Aptmak
 V    W    F    P    B    | J    L    U    Y    ;
 R⌃   S⌥   T⌘   H⇧   K⌥r  | X⌥r  N⇧   A⌘   I⌥   O⌃
@@ -50,7 +40,7 @@ Z    C    G    D    Q    | '    M    ,;   .:   /
   ESC/▸BT  '/▸NUM  SPC/▸NAV | E/▸SYM  ENT/▸FUN  TAB
 ```
 
-The layers below are the same for both.
+The layers below follow the base layer.
 
 ```
 NUM (left thumb)
@@ -94,28 +84,29 @@ held by that half's thumb.
 
 **Combos** (same physical keys as on the zilpzalp)
 
-| Combo | Aptmak keys | Colemak-DH keys |
-|---|---|---|
-| V | W+F | W+F |
-| Q | F+P | F+P |
-| Z | C+G | X+C |
-| ESC | G+D | C+D |
-| `-` | M+, | H+, |
-| `/` | ,+. | ,+. |
-| `{` `[` `(` `<` | W+S, F+T, P+H, B+K | W+R, F+S, P+T, B+G |
-| `>` `)` `]` `}` | J+X, L+N, U+A, Y+I | J+M, L+N, U+E, Y+I |
-| Caps word | H+N | T+N |
-| Caps lock | W+Y | W+Y |
-| Backspace | L+U | L+U |
-| Delete | U+Y | U+Y |
-| Delete word (Ctrl+BSPC) | L+Y | L+Y |
-| ä / ö / ü (`"` then the letter) | A+E, O+E, U+E | E+BSPC, O+BSPC, U+BSPC |
-| ß (AltGr+S) | S+Space | R+Space |
+| Combo | Keys |
+|---|---|
+| V | W+F |
+| Q | F+P |
+| Z | C+G |
+| ESC | G+D |
+| `-` | M+, |
+| `/` | ,+. |
+| `{` `[` `(` `<` | W+S, F+T, P+H, B+K |
+| `>` `)` `]` `}` | J+X, L+N, U+A, Y+I |
+| Caps word | H+N |
+| Caps lock | W+Y |
+| Backspace | L+U |
+| Delete | U+Y |
+| Delete word (Ctrl+BSPC) | L+Y |
+| ä / ö / ü (`"` then the letter) | A+E, O+E, U+E |
+| ß (AltGr+S) | S+Space |
 
 ## Bad Wings v2 (bw2)
 
-Same base layers, layers and combos as the swweeep (it reuses
-`config/swweeep_common.dtsi`; its other layers are in `config/bw2_layers.dtsi`).
+Same base layer, layers and combos as the swweeep (it uses
+`config/base_36_key.dtsi` and `config/base_36_key_layers.dtsi`; its FUN layer is
+in `config/bw2_layers.dtsi`).
 Board and touchpad shield come from
 [hazels-garage/zmk-bad-wings-2](https://github.com/hazels-garage/zmk-bad-wings-2).
 Differences, since the bw2 is USB only:
