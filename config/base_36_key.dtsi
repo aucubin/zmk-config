@@ -5,7 +5,7 @@
 #include <dt-bindings/zmk/outputs.h>
 
 // Shared parts of the 36 key keymaps (swweeep, bw2): behaviors, combos and
-// macros. Include at the top of a <keyboard>_aptmak.keymap, then define
+// macros. Include at the top of a <keyboard>.keymap, then define
 // default_layer, then include <keyboard>_layers.dtsi (which pulls in
 // base_36_key_layers.dtsi).
 

@@ -23,21 +23,11 @@ include:
     shield: zilpzalp
   - board: nice_nano_v2
     shield: swweeep_left
-    cmake-args: -DKEYMAP_FILE=${GITHUB_WORKSPACE}/config/swweeep_aptmak.keymap
-    artifact-name: swweeep_left-aptmak
   - board: nice_nano_v2
     shield: swweeep_right
-    # the right half doesn't use the keymap, but the build still needs one
-    cmake-args: -DKEYMAP_FILE=${GITHUB_WORKSPACE}/config/swweeep_aptmak.keymap
   - board: bw2
     shield: bw2_cirque
-    cmake-args: -DKEYMAP_FILE=${GITHUB_WORKSPACE}/config/bw2_aptmak.keymap
-    artifact-name: bw2-aptmak
   - board: nice_nano_v2
     shield: berylline_left
-    cmake-args: -DKEYMAP_FILE=${GITHUB_WORKSPACE}/config/berylline_aptmak.keymap -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/config/berylline_left_pcb.overlay
-    artifact-name: berylline_left-aptmak
   - board: nice_nano_v2
     shield: berylline_right
-    # the right half doesn't use the keymap, but the build still needs one
-    cmake-args: -DKEYMAP_FILE=${GITHUB_WORKSPACE}/config/berylline_aptmak.keymap -DEXTRA_DTC_OVERLAY_FILE=${GITHUB_WORKSPACE}/config/berylline_right_pcb.overlay

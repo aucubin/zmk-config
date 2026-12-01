@@ -3,11 +3,11 @@
 #include <dt-bindings/zmk/bt.h>
 
 // Aptmak keymap for the berylline (30 keys, split, nice_nano_v2), built as the
-// berylline_left-aptmak firmware. Same layers and combos as the swweeep, without
+// berylline_left-nice_nano_v2-zmk firmware. Same layers and combos as the swweeep, without
 // the outer bottom keys and the ESC/TAB thumbs (ESC is a combo, TAB is on NAV).
 // The BT keys live on the left half of the FUN layer. The lower pinky key of each
 // half is soft off on FUN (hold 3s) and also wakes that half from soft off, see
-// berylline_left_pcb.overlay / berylline_right_pcb.overlay.
+// berylline_left.overlay / berylline_right.overlay.
 
 #define ALPHA 0
 #define NUM 1

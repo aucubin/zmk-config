@@ -1,6 +1,6 @@
 #include "base_36_key.dtsi"
 
-// Aptmak base layer, built as the swweeep_left-aptmak firmware.
+// Aptmak base layer, built as the swweeep_left-nice_nano_v2-zmk firmware.
 
 / {
     keymap {

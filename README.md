@@ -5,16 +5,17 @@ Cirque touchpad), the berylline (30 keys, split) and the zilpzalp (28 keys).
 
 | Keyboard | Keymap | Firmware artifact |
 |---|---|---|
-| swweeep, Aptmak | `config/swweeep_aptmak.keymap` | `swweeep_left-aptmak` |
+| swweeep, Aptmak | `config/swweeep.keymap` | `swweeep_left-nice_nano_v2-zmk` |
 | swweeep, right half | (keymap lives on the left half) | `swweeep_right-nice_nano_v2-zmk` |
-| Bad Wings v2, Aptmak | `config/bw2_aptmak.keymap` | `bw2-aptmak` |
-| berylline, Aptmak | `config/berylline_aptmak.keymap` | `berylline_left-aptmak` |
+| Bad Wings v2, Aptmak | `config/bw2.keymap` | `bw2_cirque-bw2-zmk` |
+| berylline, Aptmak | `config/berylline.keymap` | `berylline_left-nice_nano_v2-zmk` |
 | berylline, right half | (keymap lives on the left half) | `berylline_right-nice_nano_v2-zmk` |
 | zilpzalp, Aptmak | `config/zilpzalp.keymap` | `zilpzalp-seeeduino_xiao_rp2040-zmk` |
 
-The swweeep left half is the central and holds the keymap, so switching the
-swweeep layout only means flashing the other left-half firmware. Each build
-selects its keymap via `-DKEYMAP_FILE` in `build.yaml`.
+The left half of each split is the central and holds the keymap, so keymap
+changes only need the left-half firmware flashed. ZMK picks each keymap by shield
+name (`swweeep_left` → `config/swweeep.keymap`), so `build.yaml` needs no extra
+cmake args.
 
 The swweeep and the bw2 share `config/base_36_key.dtsi` (behaviors, combos,
 macros) and `config/base_36_key_layers.dtsi` (NUM, NAV, SYM). Each keyboard adds
@@ -127,7 +128,7 @@ FUN (right thumb)
 ## berylline
 
 Board from [jcmkk3/zmk-keyboard-berylline](https://github.com/jcmkk3/zmk-keyboard-berylline)
-on nice_nano_v2. Standalone keymap (`config/berylline_aptmak.keymap`) with the
+on nice_nano_v2. Standalone keymap (`config/berylline.keymap`) with the
 swweeep's layers and combos, minus the outer bottom keys and the ESC/TAB thumbs
 (ESC is the G+D combo, TAB is on NAV). The left half is the central. BT keys sit
 on the left half of the FUN layer.
@@ -147,13 +148,12 @@ off  rst  NXT  BT3  BT1  | F11  F4   F5   F6   off
      PRV  ·    BT0       |      F1   F2   F3
 ```
 `off` is soft off (hold 3s) on the lower pinky key of each half. The same key wakes
-that half again (`config/berylline_<side>_pcb.overlay`, added via
-`EXTRA_DTC_OVERLAY_FILE` in `build.yaml`).
+that half again (`config/berylline_<side>.overlay`).
 
 NUM, NAV, SYM and the combos are the same as on the swweeep.
 
 The shield's own pin lists don't match the v0.4 PCB, so
-`config/berylline_<side>_pcb.overlay` overrides `kscan_faceup` with pins taken
+`config/berylline_<side>.overlay` overrides `kscan_faceup` with pins taken
 from the PCB netlist (nice!nano face up on both halves).
 
 ## zilpzalp — Aptmak
