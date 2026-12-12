@@ -1,34 +1,35 @@
-// Right half pins for the berylline v0.4 PCB (berylline.kicad_pcb), nice!nano face up
-// on the footprint side of both halves, so each key has the same pin on both halves.
-// The shield's own overlay does not match this PCB, so the pins are overridden here.
-// Input order is the shield's matrix column order for this half:
+// Right half pins, measured on the built board (nice!nano face up, jumpers bridged).
+// The right half is wired differently from the left, so this list comes from pressing
+// every key with a known firmware, not from the PCB netlist. Input order is the
+// shield's matrix column order for this half:
 //   row 1 inner..pinky, row 2 inner..pinky, row 3 index..ring, thumbs inner..outer
+// Pin 2 (lower pinky) is inferred: that key typed nothing, so it is not on any other pin.
 &kscan_faceup {
     input-gpios
-        = <&pro_micro 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        = <&pro_micro 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 14 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 21 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 7 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 7 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 18 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 5 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 9 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         ;
 };
 
-// Soft off: wake this half with its lower pinky key (pin 20, soft off key on FUN).
+// Soft off: wake this half with its lower pinky key (pin 2, soft off key on FUN).
 / {
     keys {
         compatible = "gpio-keys";
         soft_off_gpio_key: soft_off_gpio_key {
-            gpios = <&pro_micro 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+            gpios = <&pro_micro 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
         };
     };
 

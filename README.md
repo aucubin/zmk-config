@@ -155,7 +155,8 @@ NUM, NAV, SYM and the combos are the same as on the swweeep.
 
 The shield's own pin lists don't match the v0.4 PCB, so
 `config/berylline_<side>_pcb.overlay` overrides `kscan_faceup` with pins taken
-from the PCB netlist (nice!nano face up on both halves).
+from the PCB netlist (nice!nano face up on both halves). That matched the left
+half; the right half is wired differently, so its list was measured on the built board.
 
 ## zilpzalp — Aptmak
 
