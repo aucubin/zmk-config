@@ -1,18 +1,18 @@
 // Right half pins, measured on the built board (nice!nano face up, jumpers bridged).
 // The right half is wired differently from the left, so this list comes from pressing
-// every key with a known firmware, not from the PCB netlist. Input order is the
-// shield's matrix column order for this half:
+// every key column by column with a known firmware, not from the PCB netlist.
+// Input order is the shield's matrix column order for this half:
 //   row 1 inner..pinky, row 2 inner..pinky, row 3 index..ring, thumbs inner..outer
-// Pin 2 (lower pinky) is inferred: that key typed nothing, so it is not on any other pin.
+// Pin 2 is the lower pinky key (confirmed: it typed O on the base layer).
 &kscan_faceup {
     input-gpios
         = <&pro_micro 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 14 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 7 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 18 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
-        , <&pro_micro 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+        , <&pro_micro 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 5 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
         , <&pro_micro 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
