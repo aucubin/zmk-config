@@ -16,7 +16,7 @@
 #define FUN 4
 
 &soft_off {
-    hold-time-ms = <3000>;
+    hold-time-ms = <500>;
 };
 
 &lt {
